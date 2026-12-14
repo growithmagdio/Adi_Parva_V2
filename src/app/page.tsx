@@ -29,7 +29,16 @@ import { Product } from '@/lib/data/types';
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
 
-const slides = [
+const slides: {
+  img: string;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  href: string;
+  cta: string;
+  pos: string;
+  portrait?: boolean;
+}[] = [
   {
     img: '/images/hero/hero-temple-bride.jpg',
     eyebrow: 'For sacred celebrations',
@@ -74,6 +83,36 @@ const slides = [
     href: '/collections',
     cta: 'Discover',
     pos: 'object-right',
+  },
+  {
+    img: '/images/redesign/slide-kemp-choker.jpg',
+    eyebrow: 'Temple antique',
+    title: 'Kemp Heritage',
+    copy: 'Elephant‑motif antique gold, ruby kemp and an emerald heart.',
+    href: '/collections/necklaces',
+    cta: 'Shop Necklaces',
+    pos: 'object-center',
+    portrait: true,
+  },
+  {
+    img: '/images/redesign/slide-festive-mirror.jpg',
+    eyebrow: 'For every celebration',
+    title: 'Festive Adornment',
+    copy: 'Maang tikkas, layered haarams and bangles in temple gold.',
+    href: '/collections/bridal-accessories',
+    cta: 'Shop Accessories',
+    pos: 'object-[50%_30%]',
+    portrait: true,
+  },
+  {
+    img: '/images/redesign/slide-everyday-gold.jpg',
+    eyebrow: 'Light heirlooms',
+    title: 'Everyday Gold',
+    copy: 'Antique necklaces and jhumkas made to be worn, not locked away.',
+    href: '/collections',
+    cta: 'Explore',
+    pos: 'object-[50%_35%]',
+    portrait: true,
   },
 ];
 
@@ -198,12 +237,24 @@ function BannerCarousel() {
               aria-hidden={k !== i}
               className={`relative shrink-0 w-[var(--slide-w)] mr-[var(--slide-gap)] aspect-[16/10] sm:aspect-[21/8] overflow-hidden rounded-[4px] transition-[opacity,filter] duration-700 ${k === i ? 'opacity-100' : 'opacity-60 saturate-[0.7]'}`}
             >
-              <Image src={s.img} alt="" fill sizes="(max-width: 640px) 92vw, 1180px" className={`object-cover ${s.pos}`} priority={k === 0} />
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,5,3,0.82)_0%,rgba(26,5,3,0.45)_42%,rgba(26,5,3,0)_70%)]" aria-hidden="true" />
+              {s.portrait ? (
+                <>
+                  <div className="absolute inset-0 bg-[linear-gradient(120deg,#3D0006_0%,#5D010A_55%,#7A1A20_100%)]" aria-hidden="true" />
+                  <div aria-hidden="true" className="absolute inset-0 opacity-[0.07] bg-[url('/images/redesign/logo-emblem-only.png')] bg-[length:140px] bg-repeat [filter:brightness(5)_sepia(1)]" />
+                  <div className="absolute right-[4%] sm:right-[7%] top-[10%] bottom-[10%] aspect-[3/4] max-w-[36%] sm:max-w-[46%] rounded-t-[999px] rounded-b-[6px] overflow-hidden border border-[#D9A85A]/60 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]">
+                    <Image src={s.img} alt="" fill loading="eager" sizes="(max-width: 640px) 45vw, 420px" className={`object-cover ${s.pos}`} />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Image src={s.img} alt="" fill sizes="(max-width: 640px) 92vw, 1180px" className={`object-cover ${s.pos}`} priority={k === 0} loading={k === 0 ? undefined : 'eager'} />
+                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,5,3,0.82)_0%,rgba(26,5,3,0.45)_42%,rgba(26,5,3,0)_70%)]" aria-hidden="true" />
+                </>
+              )}
               <div className="absolute inset-0 flex items-center">
-                <div className="px-6 sm:px-14 max-w-[480px]">
+                <div className={`px-6 sm:px-14 max-w-[480px] ${s.portrait ? 'max-sm:max-w-[62%] max-sm:pr-2' : ''}`}>
                   <p className="font-label text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D9A85A]">{s.eyebrow}</p>
-                  <h3 className="mt-2 sm:mt-3 font-serif text-[28px] sm:text-[46px] leading-[1.05] font-semibold !text-[#FBF6EE]">{s.title}</h3>
+                  <h3 className="mt-2 sm:mt-3 font-serif text-[24px] min-[400px]:text-[28px] sm:text-[46px] leading-[1.05] font-semibold !text-[#FBF6EE]">{s.title}</h3>
                   <p className="hidden sm:block mt-3 text-[15.5px] text-[#FBF6EE]/85">{s.copy}</p>
                   <Link
                     href={s.href}
