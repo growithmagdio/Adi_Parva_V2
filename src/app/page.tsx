@@ -122,7 +122,7 @@ const categories = [
   { name: 'Bangles', img: '/images/categories/bangles-hd.jpg', href: '/collections/bangles' },
   { name: 'Bridal Sets', img: '/images/categories/bridal-hd.jpg', href: '/collections/bridal-sets' },
   { name: 'Accessories', img: '/images/categories/accessories-hd.jpg', href: '/collections/bridal-accessories' },
-  { name: 'Vaddanam', img: '/images/categories/vaddanams-hd.jpg', href: '/collections/oddiyanam' },
+  { name: 'Brooches', img: '/images/brooches/crystal-swan.jpg', href: '/collections/brooches' },
 ];
 
 const worlds = [

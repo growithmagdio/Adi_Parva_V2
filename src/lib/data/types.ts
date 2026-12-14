@@ -20,7 +20,7 @@ export interface Category {
 export interface ProductVariant {
   id: string;
   label: string; // "Gold-tone, 18 inch"
-  metal: 'Gold-plated silver' | '22K gold' | 'Silver' | 'Antique gold finish' | '22kt gold plating over brass';
+  metal: 'Gold-plated silver' | '22K gold' | 'Silver' | 'Antique gold finish' | '22kt gold plating over brass' | 'Gold-tone alloy' | 'Silver-tone alloy' | 'Rose-gold tone alloy' | 'Oxidised silver-tone alloy' | 'Antique gold-tone alloy';
   sizeLabel?: string;
   priceDelta: Currency;
   stock: number;
@@ -69,6 +69,7 @@ export interface Product {
   earringCategory?: 'Temple Jewellery' | 'Kundan' | 'Polki' | 'Jadau' | 'Meenakari' | 'Antique Gold' | 'Bridal Earrings' | 'Pearl Earrings' | 'Ear Cuffs';
   bangleCategory?: 'Temple Jewellery' | 'Kundan' | 'Polki' | 'Jadau' | 'Meenakari' | 'Antique Gold' | 'Bridal Bangles' | 'Pearl Bangles' | 'Kadas';
   bridalAccessoryCategory?: 'Maang Tikka' | 'Nethi Chutti' | 'Matha Patti' | 'Passa' | 'Jhumar' | 'Nath' | 'Mookuthi' | 'Hair Accessories' | 'Armlets' | 'Waist Belts' | 'Bridal Sets';
+  broochCategory?: 'Floral' | 'Animal & Bird' | 'Vintage Cameo' | 'Statement';
   salesCount?: number;
   stones?: string[];
   closure?: string;

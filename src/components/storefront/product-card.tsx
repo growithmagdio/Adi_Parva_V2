@@ -31,6 +31,7 @@ function goldDetails(product: Product) {
     return [product.materialFinish, weight].filter(Boolean);
   }
   const metal = spec(/metal|purity/i) || product.baseMetal || '';
+  if (product.collection === 'brooches') return [metal].filter(Boolean);
   const purity = /22\s?K/i.test(metal) ? '22K' : /18\s?K/i.test(metal) ? '18K' : '';
   const weightRaw = product.weightGrams ? `${product.weightGrams} g` : spec(/weight/i);
   const weight = weightRaw ? weightRaw.replace(/\s*grams?/i, ' g') : '';
@@ -239,6 +240,7 @@ export function ProductCard({ product, mode = 'catalog', priority = false }: Pro
             )}
           </div>
 
+          {(product.reviewCount ?? 0) > 0 && (
           <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#6B5E55]">
             <span className="text-[#8A5508]" aria-hidden="true">★</span>
             <span>
@@ -246,6 +248,7 @@ export function ProductCard({ product, mode = 'catalog', priority = false }: Pro
               <span className="sr-only"> reviews</span>)
             </span>
           </p>
+          )}
 
           <div className="mt-auto pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {mode === 'wishlist' ? (

@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { Search, ShoppingBag, Menu, X, Heart, User, Sparkles, Gem, Crown, Home, Phone, Landmark, Hammer, CircleDot } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, Heart, User, Sparkles, Gem, Crown, Home, Phone, Flower2, CircleDot } from 'lucide-react';
 import { useCartStore } from '@/lib/store/use-cart-store';
 import { useWishlistStore } from '@/lib/store/use-wishlist-store';
 import { getInitialSeedData, getStoreData } from '@/lib/data/store';
@@ -26,11 +26,10 @@ const collectionLinks: NavItem[] = [
   { label: 'Earrings', full: 'Earrings Collection', href: '/collections/earrings', aliases: ['/earrings', '/collections/jhumkas'] },
   { label: 'Bangles', full: 'Bangles Collection', href: '/collections/bangles', aliases: ['/bangles', '/collections/bangles-kada'] },
   { label: 'Bridal Accessories', full: 'Bridal Accessories Collection', href: '/collections/bridal-accessories', aliases: ['/bridal-accessories', '/collections/maang-tikka-nath', '/collections/accessories', '/collections/oddiyanam', '/collections/vaddanams', '/collections/bridal-sets', '/collections/bridal'] },
+  { label: 'Brooches', full: 'Brooches Collection', href: '/collections/brooches', aliases: ['/brooches'] },
 ];
 
 const storyLinks: NavItem[] = [
-  { label: 'Heritage', full: 'Our Heritage', href: '/heritage' },
-  { label: 'Craft', full: 'The Craft', href: '/craft' },
   { label: 'Contact', full: 'Contact', href: '/contact' },
 ];
 
@@ -41,8 +40,7 @@ const navIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   '/collections/earrings': CircleDot,
   '/collections/bangles': CircleDot,
   '/collections/bridal-accessories': Crown,
-  '/heritage': Landmark,
-  '/craft': Hammer,
+  '/collections/brooches': Flower2,
   '/contact': Phone,
 };
 

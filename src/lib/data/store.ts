@@ -25,7 +25,7 @@ import {
   seedStockMovements,
 } from './seed';
 
-const STORAGE_KEY = 'adi_parva_store_v7';
+const STORAGE_KEY = 'adi_parva_store_v8';
 
 export interface StoreData {
   categories: Category[];

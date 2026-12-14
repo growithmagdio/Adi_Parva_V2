@@ -133,4 +133,15 @@ export const seedCategories: Category[] = [
     order: 12,
     featured: false,
   },
+  {
+    id: 'cat-brooches',
+    slug: 'brooches',
+    name: 'Brooches',
+    tagline: 'Crystal, cameo and peacock brooches for sarees, shawls and lapels',
+    description: 'Statement brooches in gold-tone, rose-gold and oxidised silver finishes, set with crystals, pearls and opal-effect stones.',
+    heroImage: '/images/brooches/crystal-swan.jpg',
+    pieceCount: 10,
+    order: 13,
+    featured: true,
+  },
 ];

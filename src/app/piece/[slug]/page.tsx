@@ -214,7 +214,9 @@ export default function ProductDetailPage() {
                       ? '/collections/bangles'
                       : product.collection === 'bridal-accessories'
                         ? '/collections/bridal-accessories'
-                        : '/collections'
+                        : product.collection === 'brooches'
+                          ? '/collections/brooches'
+                          : '/collections'
               }
               className="hover:text-[#2A1B17] transition-colors"
             >
@@ -226,7 +228,9 @@ export default function ProductDetailPage() {
                     ? 'BANGLES'
                     : product.collection === 'bridal-accessories'
                       ? 'BRIDAL ACCESSORIES'
-                      : 'COLLECTION'}
+                      : product.collection === 'brooches'
+                        ? 'BROOCHES'
+                        : 'COLLECTION'}
             </Link>
             <span className="text-[#8A5508]/40">/</span>
             <span className="text-[#2A1B17] truncate max-w-[280px] sm:max-w-none">{product.name}</span>
@@ -279,10 +283,10 @@ export default function ProductDetailPage() {
                   {product.name}
                 </h1>
 
-                <div className="flex items-center gap-2 text-xs text-[#8A5508]">
+                <div className={`flex items-center gap-2 text-xs text-[#8A5508] ${product.reviewCount ? '' : 'hidden'}`}>
                   <span className="tracking-widest">★★★★★</span>
                   <span className="text-[12px] text-[#6B5E55] font-medium">
-                    4.9 ({product.reviewCount || 42} Customer Reviews)
+                    {(product.rating || 4.9).toFixed(1)} ({product.reviewCount} Customer Reviews)
                   </span>
                 </div>
               </div>
@@ -490,7 +494,7 @@ export default function ProductDetailPage() {
               {[
                 { id: 'description', label: 'DESCRIPTION & STORY' },
                 { id: 'details', label: 'SPECIFICATIONS' },
-                { id: 'reviews', label: `REVIEWS (${product.reviewCount || 42})` },
+                { id: 'reviews', label: `REVIEWS (${product.reviewCount || 0})` },
                 { id: 'shipping', label: 'SHIPPING & RETURNS' },
               ].map((tab) => (
                 <button
@@ -550,6 +554,9 @@ export default function ProductDetailPage() {
                 <div className="space-y-6 text-center">
                   <KolamDivider />
                   <h3 className="font-serif text-2xl text-[#2A1B17]">Patron Endorsements</h3>
+                  {!product.reviewCount ? (
+                    <p className="text-[15px] text-[#6B5E55]">No reviews yet for this piece.</p>
+                  ) : (
                   <div className="bg-[#FFFFFF] p-6 border border-[#EADFCB] rounded max-w-xl mx-auto space-y-2">
                     <div className="text-xs text-[#8A5508] tracking-widest">★★★★★</div>
                     <p className="italic text-[#2A1B17]">
@@ -559,6 +566,7 @@ export default function ProductDetailPage() {
                       Verified Patron Purchase — Chennai Atelier
                     </div>
                   </div>
+                  )}
                 </div>
               )}
 

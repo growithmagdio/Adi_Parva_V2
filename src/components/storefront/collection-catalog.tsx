@@ -45,7 +45,7 @@ function matchesPriceRange(price: number, range: string): boolean {
 }
 
 export interface CollectionCatalogProps {
-  collectionSlug: 'necklaces' | 'earrings' | 'bangles' | 'bridal-accessories';
+  collectionSlug: 'necklaces' | 'earrings' | 'bangles' | 'bridal-accessories' | 'brooches';
   basePath: string;
   breadcrumbLabel: string;
   headingLead: string;
@@ -294,7 +294,8 @@ function CollectionCatalogInner({
         </div>
       </div>
 
-      {/* Material & Finish */}
+      {/* Material & Finish (gold collections only) */}
+      {collectionSlug !== 'brooches' && (
       <div className="space-y-3 border-t border-[#EADFCB] pt-6">
         <h4 className="font-label text-[11px] uppercase tracking-[0.2em] text-[#2A1B17] font-semibold">
           MATERIAL &amp; FINISH
@@ -314,6 +315,7 @@ function CollectionCatalogInner({
           ))}
         </div>
       </div>
+      )}
     </>
   );
 
