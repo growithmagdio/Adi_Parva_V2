@@ -31,7 +31,7 @@ export default function CraftPage() {
       title: 'Jadau Stone Setting',
       subtitle: 'STAGE THREE',
       description: 'Uncut Polki diamonds, Burmese rubies, and Colombian emeralds are seated into pure gold foil (kundan) pockets, burnished with agate tools without chemical adhesives.',
-      image: '/images/categories/kundan.jpg',
+      image: '/images/craft/stage-3-jadau.jpg',
       hours: '45 BENCH HOURS',
     },
     {
@@ -39,7 +39,7 @@ export default function CraftPage() {
       title: 'Meenakari Enamelling',
       subtitle: 'STAGE FOUR',
       description: 'Mineral glass powders are hand-painted into back-side gold grooves and fired at 800°C to create vibrant ruby red and peacock green reverse enamel details.',
-      image: '/images/categories/meenakari.jpg',
+      image: '/images/craft/stage-4-meenakari.jpg',
       hours: '25 BENCH HOURS',
     },
     {
@@ -47,7 +47,7 @@ export default function CraftPage() {
       title: 'Antique Polish & Pearl Stringing',
       subtitle: 'STAGE FIVE',
       description: 'Pieces undergo organic antique patination to highlight deep engraving channels, followed by hand-knotted Basra pearl stringing by hereditary artisans.',
-      image: '/images/categories/temple-jewellery.jpg',
+      image: '/images/craft/stage-5-polish.jpg',
       hours: '20 BENCH HOURS',
     },
     {
@@ -55,7 +55,7 @@ export default function CraftPage() {
       title: 'BIS 916 Hallmarking & Certification',
       subtitle: 'STAGE SIX',
       description: 'Every completed parure is non-destructively assayed, stamped with official Bureau of Indian Standards 916 hallmarks, and sealed in an armored transit deed case.',
-      image: '/images/categories/bridal-sets.jpg',
+      image: '/images/craft/stage-6-hallmark.jpg',
       hours: 'FINAL ASSAY',
     },
   ];

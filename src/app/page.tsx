@@ -16,8 +16,6 @@ import {
   Quote,
   Gift,
   MessageCircle,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { Header } from '@/components/storefront/header';
 import { Footer } from '@/components/storefront/footer';
@@ -42,13 +40,13 @@ const slides = [
     pos: 'object-[70%_center]',
   },
   {
-    img: '/images/redesign/hero-necklace.jpg',
+    img: '/images/redesign/slide-lakshmi.jpg',
     eyebrow: 'New in temple gold',
     title: 'The Lakshmi Haaram',
     copy: 'Hand‑chased antique gold with ruby kemp and pearl drops.',
     href: '/collections/necklaces',
     cta: 'Shop Necklaces',
-    pos: 'object-[40%_center]',
+    pos: 'object-right',
   },
   {
     img: '/images/hero/hero-kasu-haaram.jpg',
@@ -69,13 +67,13 @@ const slides = [
     pos: 'object-[30%_center]',
   },
   {
-    img: '/images/hero/hero-kundan-bridal.jpg',
+    img: '/images/redesign/slide-kundan.jpg',
     eyebrow: 'Jaipur‑born craft',
     title: 'Kundan Classics',
     copy: 'Uncut stones set in pure gold foil, finished by hand.',
     href: '/collections',
     cta: 'Discover',
-    pos: 'object-center',
+    pos: 'object-right',
   },
 ];
 
@@ -96,11 +94,11 @@ const worlds = [
 ];
 
 const craftPanels = [
-  { title: 'Nakashi', sub: 'Hand‑chased relief', img: '/images/craft/stage-2-nakashi.jpg', step: '01' },
+  { title: 'Nakashi', sub: 'Hand‑chased relief', img: '/images/redesign/panel-nakashi.jpg', step: '01' },
   { title: 'Kemp', sub: 'Ruby‑red stones set by hand', img: '/images/hero/hero-temple-necklace.jpg', step: '02' },
   { title: 'Kundan', sub: 'Pure gold foil setting', img: '/images/hero/hero-kundan-set.jpg', step: '03' },
-  { title: 'Kasu', sub: 'Coins of Lakshmi', img: '/images/hero/hero-kasu-haaram.jpg', step: '04' },
-  { title: 'Hallmark', sub: 'BIS certified', img: '/images/craft/stage-6-hallmark.jpg', step: '05' },
+  { title: 'Kasu', sub: 'Coins of Lakshmi', img: '/images/redesign/panel-kasu.jpg', step: '04' },
+  { title: 'Hallmark', sub: 'BIS certified', img: '/images/redesign/panel-hallmark.jpg', step: '05' },
 ];
 
 const tabs = [
@@ -173,17 +171,19 @@ const reveal = {
 /** Peeking banner carousel with dots (centre slide large, neighbours visible at the edges). */
 function BannerCarousel() {
   const [i, setI] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
+  const [tick, setTick] = React.useState(0);
   const n = slides.length;
   React.useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setI((v) => (v + 1) % n), 5200);
+    const t = setInterval(() => setI((v) => (v + 1) % n), 3000);
     return () => clearInterval(t);
-  }, [paused, n]);
-  const go = (d: number) => setI((v) => (v + d + n) % n);
+  }, [n, tick]);
+  const go = (d: number) => {
+    setI((v) => (v + d + n) % n);
+    setTick((t) => t + 1);
+  };
 
   return (
-    <section aria-roledescription="carousel" aria-label="Featured collections" className="pt-8 sm:pt-12 pb-4 overflow-hidden" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section aria-roledescription="carousel" aria-label="Featured collections" className="pt-8 sm:pt-12 pb-4 overflow-hidden">
       <div className="relative">
         <div
           className="flex transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -233,7 +233,10 @@ function BannerCarousel() {
             role="tab"
             aria-selected={k === i}
             aria-label={s.title}
-            onClick={() => setI(k)}
+            onClick={() => {
+              setI(k);
+              setTick((t) => t + 1);
+            }}
             className="h-6 flex items-center"
           >
             <span className={`block h-[6px] rounded-full transition-all duration-500 ${k === i ? 'w-7 bg-[#5D010A]' : 'w-[6px] bg-[#A96B0B]/45'}`} />
@@ -278,8 +281,6 @@ function CraftPanels() {
 }
 
 function TempleFilm() {
-  const ref = React.useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = React.useState(true);
   return (
     <section aria-labelledby="film-title" className="py-16 sm:py-20 bg-[#1A0503] relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.07] bg-[url('/images/redesign/logo-emblem-only.png')] bg-[length:220px] bg-repeat" />
@@ -299,26 +300,16 @@ function TempleFilm() {
         <motion.div {...reveal} className="lg:col-span-8 relative">
           <div className="relative aspect-video overflow-hidden rounded-[4px] border border-[#D9A85A]/30">
             <video
-              ref={ref}
               src="/images/redesign/temple-film.mp4"
-              poster="/images/redesign/hero-earrings.jpg"
+              poster="/images/redesign/film-poster.jpg"
               autoPlay
               loop
-              muted={muted}
+              muted
               playsInline
               preload="metadata"
               className="absolute inset-0 w-full h-full object-cover"
               aria-label="Short film of temple jewellery being worn: jhumka earrings and gold bangles"
             />
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              className="absolute right-3 top-3 h-9 px-3 inline-flex items-center gap-2 rounded-full bg-[#1A0503]/70 text-[#FBF6EE] font-label text-[10px] uppercase tracking-[0.18em]"
-              aria-label={muted ? 'Unmute film' : 'Mute film'}
-            >
-              {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-              {muted ? 'Muted' : 'Sound'}
-            </button>
           </div>
         </motion.div>
       </div>
@@ -488,14 +479,14 @@ export default function HomePage() {
               <ul className="mt-8 grid grid-cols-3 gap-4 sm:gap-6 max-w-[520px] mx-auto lg:mx-0">
                 {[
                   { name: 'Necklaces', img: '/images/redesign/look-lakshmi-closeup.jpg', href: '/collections/necklaces' },
-                  { name: 'Jhumkas', img: '/images/redesign/hero-earrings.jpg', href: '/collections/earrings', pos: 'object-[28%_60%]' },
-                  { name: 'Bangles', img: '/images/redesign/hero-bangles.jpg', href: '/collections/bangles', pos: 'object-[42%_55%]' },
+                  { name: 'Jhumkas', img: '/images/redesign/circle-jhumkas.jpg', href: '/collections/earrings' },
+                  { name: 'Bangles', img: '/images/redesign/circle-bangles.jpg', href: '/collections/bangles' },
                 ].map((c) => (
                   <li key={c.name}>
                     <Link href={c.href} className="group block text-center">
                       <span className="relative block aspect-square rounded-full overflow-hidden border border-[#A96B0B]/60 p-1 bg-[#FBF6EE]">
                         <span className="relative block w-full h-full rounded-full overflow-hidden">
-                          <Image src={c.img} alt="" fill sizes="160px" className={`object-cover transition-transform duration-700 group-hover:scale-110 ${c.pos ?? 'object-center'}`} />
+                          <Image src={c.img} alt="" fill sizes="160px" className={`object-cover transition-transform duration-700 group-hover:scale-110 object-center`} />
                         </span>
                       </span>
                       <span className="mt-2.5 block font-serif text-[16px] sm:text-[18px] font-semibold text-[#2A1B17] group-hover:text-[#5D010A]">{c.name}</span>

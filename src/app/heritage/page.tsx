@@ -19,7 +19,7 @@ export default function HeritagePage() {
           {/* Background Workshop Image Overlay */}
           <div className="absolute inset-0 z-0 opacity-15">
             <Image
-              src="/images/craft/stage-2-nakashi.jpg"
+              src="/images/redesign/heritage-atelier.jpg"
               alt="Atelier Workshop"
               fill
               className="object-cover"
@@ -65,7 +65,7 @@ export default function HeritagePage() {
             <div className="lg:col-span-6 flex justify-center">
               <div className="w-full max-w-[440px]">
                 <GopuramArch
-                  src="/images/categories/temple-jewellery.jpg"
+                  src="/images/redesign/heritage-arch.jpg"
                   alt="Sthapati Guild Heritage"
                   aspect="portrait"
                   sizes="450px"
