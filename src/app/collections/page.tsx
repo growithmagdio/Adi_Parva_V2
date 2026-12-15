@@ -122,7 +122,7 @@ function CollectionsContent() {
               The <span className="italic text-[#8A5508] font-light">Heritage Collection</span>
             </h1>
             <p className="text-[15px] sm:text-[16px] text-[#6B5E55] max-w-[60ch] leading-relaxed font-medium">
-              Explore handcrafted temple gold, Kundan, Polki diamonds, and antique bridal heirlooms sculpted by master artisans.
+              Explore gold-plated temple, Kundan, Polki-style and antique bridal jewellery designed by Adi Parva.
             </p>
           </div>
         </section>
@@ -211,9 +211,9 @@ function CollectionsContent() {
                 <div className="space-y-2 font-sans text-sm text-[#2A1B17]">
                   {[
                     { label: 'All Finishes', val: 'all' },
-                    { label: '22K Antique Gold', val: '22k gold' },
-                    { label: 'Gold-plated Silver', val: 'silver' },
-                    { label: 'Antique Gold Finish', val: 'antique' },
+                    { label: 'Gold Plated', val: 'gold plated' },
+                    { label: 'Antique Gold Plated', val: 'antique' },
+                    { label: 'Matte Gold Plated', val: 'matte' },
                   ].map((m) => (
                     <label key={m.val} className="flex items-center gap-3 cursor-pointer hover:text-[#8A5508] font-medium">
                       <input

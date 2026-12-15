@@ -25,7 +25,7 @@ export default function NecklacesCollectionPage() {
       headingLead="The"
       headingAccent="Necklace Collection"
       pageTitle="The Necklace Collection | ADI PARVA"
-      description="Discover handcrafted temple gold, antique, Kundan and Polki necklaces, celebrating timeless Indian craftsmanship."
+      description="Discover gold-plated temple, antique, Kundan and Polki-style necklaces, celebrating timeless Indian design."
       allCategoryLabel="All Necklaces"
       categoryOrder={NECKLACE_CATEGORY_ORDER}
       getProductCategory={getNecklaceCategory}

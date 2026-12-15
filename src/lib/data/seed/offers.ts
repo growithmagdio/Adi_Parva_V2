@@ -26,7 +26,7 @@ export const seedOffers: SeasonalOffer[] = [
   {
     id: 'off-3',
     title: 'Akshaya Tritiya Royal Edit',
-    subtitle: 'Golden prosperity pieces with complimentary atelier hallmarking scroll',
+    subtitle: 'Golden prosperity pieces with a complimentary gift box',
     bannerImage: '/images/offers/akshaya-tritiya.jpg',
     discountPercent: 8,
     categoryIds: ['cat-bangles-kada', 'cat-kundan', 'cat-polki'],

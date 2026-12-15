@@ -25,7 +25,7 @@ import {
   seedStockMovements,
 } from './seed';
 
-const STORAGE_KEY = 'adi_parva_store_v8';
+const STORAGE_KEY = 'adi_parva_store_v9';
 
 export interface StoreData {
   categories: Category[];
@@ -101,4 +101,17 @@ export function resetStore(): StoreData {
   memoryCache = fresh;
   saveStoreData(fresh);
   return fresh;
+}
+
+/** Re-read from localStorage (picks up changes made in another tab). */
+export function reloadStoreData(): StoreData {
+  memoryCache = null;
+  return getStoreData();
+}
+
+/** Save and throw if the browser refuses (e.g. storage full) — used by the admin portal. */
+export function saveStoreDataStrict(data: StoreData): void {
+  if (typeof window === 'undefined') throw new Error('Saving is only possible in the browser.');
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  memoryCache = data;
 }

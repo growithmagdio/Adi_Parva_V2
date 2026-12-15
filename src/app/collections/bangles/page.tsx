@@ -27,7 +27,7 @@ export default function BanglesCollectionPage() {
       headingLead="The"
       headingAccent="Bangles Collection"
       pageTitle="The Bangles Collection | ADI PARVA"
-      description="Discover exquisite handcrafted temple bangles, antique gold kadas and timeless traditional designs, celebrating the beauty of Indian craftsmanship."
+      description="Discover gold-plated temple bangles, antique-finish kadas and timeless traditional designs, celebrating the beauty of Indian craftsmanship."
       allCategoryLabel="All Bangles"
       categoryOrder={BANGLE_CATEGORY_ORDER}
       getProductCategory={getBangleCategory}

@@ -57,7 +57,7 @@ export default function HeritagePage() {
                   For centuries, hereditary sthapati artisans dedicated their bench craft to temple treasuries. Every kasu coin, peacock motif, and lotus petal was hand-engraved with mathematical precision using repoussé techniques passed down through secret family deeds.
                 </p>
                 <p>
-                  Adi Parva was established to ensure these royal and sacred techniques remain living bench traditions rather than museum relics. We commission master sthapati families directly, maintaining traditional wax carving and unrefined 22K gold alloy standards.
+                  Adi Parva was established to ensure these royal and sacred techniques remain living bench traditions rather than museum relics. We commission master sthapati families directly, bringing their temple designs to gold-plated jewellery that more families can wear.
                 </p>
               </div>
             </div>

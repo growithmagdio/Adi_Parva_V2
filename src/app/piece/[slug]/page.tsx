@@ -17,6 +17,28 @@ import { useWishlistStore } from '@/lib/store/use-wishlist-store';
 import { Heart, Check, MessageSquare, ShieldCheck, Truck, RotateCcw, Award, Zap, AlertCircle } from 'lucide-react';
 import { getSiteConfig } from '@/lib/config/site-config';
 
+
+const SWATCHES: Record<string, string> = {
+  'antique gold': 'linear-gradient(135deg,#8A5A12,#C8923A 55%,#6E4510)',
+  gold: 'linear-gradient(135deg,#B8862B,#F1CF7A 55%,#A8731C)',
+  'matte gold': 'linear-gradient(135deg,#A8803A,#D9B46A)',
+  'rose gold': 'linear-gradient(135deg,#B76E5B,#E8B4A0)',
+  silver: 'linear-gradient(135deg,#9EA3A8,#E6E8EA 55%,#8C9196)',
+  'ruby red': 'radial-gradient(circle at 35% 35%,#E0404E,#8E0E1C)',
+  'emerald green': 'radial-gradient(circle at 35% 35%,#3DBE7A,#0D5A34)',
+  white: 'radial-gradient(circle at 35% 35%,#FFFFFF,#D8DCE2)',
+  pearl: 'radial-gradient(circle at 35% 35%,#FFFDF7,#E5DCCB)',
+  blue: 'radial-gradient(circle at 35% 35%,#4A7BE0,#16357E)',
+  pink: 'radial-gradient(circle at 35% 35%,#F2A0BE,#C24C7A)',
+  purple: 'radial-gradient(circle at 35% 35%,#A774D9,#5A2A8A)',
+  champagne: 'radial-gradient(circle at 35% 35%,#F3DDB0,#C9A36A)',
+  black: 'radial-gradient(circle at 35% 35%,#555,#111)',
+  multicolour: 'conic-gradient(#C0392B,#E67E22,#F1C40F,#27AE60,#2980B9,#8E44AD,#C0392B)',
+};
+function colourSwatch(name: string) {
+  return SWATCHES[name.trim().toLowerCase()] || '#D9A85A';
+}
+
 export default function ProductDetailPage() {
   const params = useParams();
   const router = useRouter();
@@ -61,6 +83,7 @@ export default function ProductDetailPage() {
   const [activeTab, setActiveTab] = React.useState<'description' | 'details' | 'reviews' | 'shipping'>('description');
   const [isAdded, setIsAdded] = React.useState(false);
   const [variantError, setVariantError] = React.useState<string>('');
+  const [selectedColour, setSelectedColour] = React.useState<string>('');
   const [loading, setLoading] = React.useState<boolean>(false);
 
   const addItem = useCartStore((state) => state.addItem);
@@ -165,7 +188,7 @@ export default function ProductDetailPage() {
       name: product.name,
       image: selectedImage,
       price: product.price + (selectedVariant?.priceDelta || 0),
-      variantLabel: selectedVariant?.label || 'Standard',
+      variantLabel: [selectedVariant?.label || 'Standard', selectedColour ? `Colour: ${selectedColour}` : ''].filter(Boolean).join(' · '),
       qty,
     });
 
@@ -324,45 +347,74 @@ export default function ProductDetailPage() {
                 )}
               </div>
 
-              {/* Short Description */}
-              <p className="text-[14.5px] text-[#2A1B17] leading-relaxed">
-                {product.shortDescription}
-              </p>
+              {/* Description (finish & size now live here) */}
+              <div className="space-y-1.5 text-[14.5px] text-[#2A1B17] leading-relaxed">
+                <p>{product.shortDescription}</p>
+                {selectedVariant?.label && (
+                  <p className="text-[#6B5E55]">
+                    <span className="font-semibold text-[#2A1B17]">Finish &amp; size:</span> {selectedVariant.label}
+                  </p>
+                )}
+              </div>
 
-              {/* Variant Selector */}
-              {product.variants && product.variants.length > 0 && (
+              {/* Colours available */}
+              {product.colours && product.colours.length > 0 && (
                 <div className="space-y-2.5 pt-1">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-[#2A1B17] font-semibold flex items-center justify-between font-label">
-                    <span>SPECIFICATION & VARIANT:</span>
-                    <span className="text-[#8A5508] text-[11px]">
-                      {selectedVariant?.label}
-                    </span>
+                    <span>COLOURS AVAILABLE</span>
+                    {selectedColour && <span className="text-[#8A5508] normal-case tracking-normal text-[12px]">{selectedColour}</span>}
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div className="flex flex-wrap gap-2">
+                    {product.colours.map((c) => {
+                      const active = c === selectedColour;
+                      return (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setSelectedColour(c)}
+                          aria-pressed={active}
+                          className={`flex items-center gap-2 h-9 pl-1.5 pr-3.5 rounded-full border text-[12.5px] font-medium transition-all cursor-pointer ${
+                            active
+                              ? 'border-[#5D010A] bg-[#5D010A] text-[#FBF6EE]'
+                              : 'border-[#EADFCB] bg-white text-[#2A1B17] hover:border-[#C8923A]'
+                          }`}
+                        >
+                          <span
+                            className="w-6 h-6 rounded-full border border-black/10 shrink-0"
+                            style={{ background: colourSwatch(c) }}
+                          />
+                          {c}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Size option — only when a design comes in more than one size */}
+              {product.variants && product.variants.length > 1 && (
+                <div className="space-y-2.5 pt-1">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-[#2A1B17] font-semibold font-label">SIZE / OPTION</div>
+                  <div className="flex flex-wrap gap-2">
                     {product.variants.map((v: ProductVariant) => {
                       const active = v.id === selectedVariantId;
                       return (
                         <button
                           key={v.id}
+                          type="button"
                           onClick={() => {
                             setSelectedVariantId(v.id);
                             setVariantError('');
                           }}
                           disabled={v.stock === 0}
-                          className={`p-2.5 rounded-[3px] border text-left transition-all cursor-pointer ${
-                            v.stock === 0
-                              ? 'border-[#EADFCB] opacity-40 cursor-not-allowed bg-[#F5ECDD]'
-                              : active
-                              ? 'border-[#5D010A] bg-[#5D010A] text-[#FBF6EE] shadow-sm ring-1 ring-[#5D010A]'
-                              : 'border-[#EADFCB] bg-[#FFFFFF] text-[#2A1B17] hover:border-[#C8923A]'
+                          className={`h-9 px-4 rounded-full border text-[12.5px] font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                            active
+                              ? 'border-[#5D010A] bg-[#5D010A] text-[#FBF6EE]'
+                              : 'border-[#EADFCB] bg-white text-[#2A1B17] hover:border-[#C8923A]'
                           }`}
                         >
-                          <div className="font-sans text-[11px] font-medium truncate">
-                            {v.label}
-                          </div>
-                          <div className={`text-[10.5px] ${active ? 'text-[#C8923A]' : 'text-[#8A5508]'}`}>
-                            {v.priceDelta !== 0 ? `+₹${v.priceDelta.toLocaleString('en-IN')}` : 'Included'}
-                          </div>
+                          {v.sizeLabel || v.label}
+                          {v.priceDelta ? ` (+₹${v.priceDelta.toLocaleString('en-IN')})` : ''}
                         </button>
                       );
                     })}
@@ -470,11 +522,11 @@ export default function ProductDetailPage() {
               <div className="grid grid-cols-2 gap-3.5 border-t border-[#EADFCB] pt-6 text-xs text-[#2A1B17]">
                 <div className="flex items-center gap-2.5 p-2.5 bg-[#F5ECDD]/40 rounded border border-[#EADFCB]">
                   <Award className="w-4 h-4 text-[#8A5508] shrink-0" />
-                  <span className="font-medium">BIS Hallmarked Gold</span>
+                  <span className="font-medium">Premium Gold-Plated Finish</span>
                 </div>
                 <div className="flex items-center gap-2.5 p-2.5 bg-[#F5ECDD]/40 rounded border border-[#EADFCB]">
                   <Truck className="w-4 h-4 text-[#8A5508] shrink-0" />
-                  <span className="font-medium">Insured Express Delivery</span>
+                  <span className="font-medium">Fast Delivery Across India</span>
                 </div>
                 <div className="flex items-center gap-2.5 p-2.5 bg-[#F5ECDD]/40 rounded border border-[#EADFCB]">
                   <RotateCcw className="w-4 h-4 text-[#8A5508] shrink-0" />
@@ -482,7 +534,7 @@ export default function ProductDetailPage() {
                 </div>
                 <div className="flex items-center gap-2.5 p-2.5 bg-[#F5ECDD]/40 rounded border border-[#EADFCB]">
                   <ShieldCheck className="w-4 h-4 text-[#8A5508] shrink-0" />
-                  <span className="font-medium">Lifetime Maintenance</span>
+                  <span className="font-medium">Quality Checked</span>
                 </div>
               </div>
             </div>
@@ -517,7 +569,7 @@ export default function ProductDetailPage() {
             <div className="max-w-[860px] mx-auto text-[15px] text-[#2A1B17] leading-relaxed">
               {activeTab === 'description' && (
                 <div className="space-y-4">
-                  <h3 className="font-serif text-2xl text-[#2A1B17]">Heritage & Provenance</h3>
+                  <h3 className="font-serif text-2xl text-[#2A1B17]">About this piece</h3>
                   <p className="whitespace-pre-line text-[#6B5E55] font-medium">{product.story}</p>
                 </div>
               )}
@@ -534,12 +586,6 @@ export default function ProductDetailPage() {
                         <span className="text-sm font-medium text-[#2A1B17]">{sp.value}</span>
                       </div>
                     ))}
-                    <div className="flex justify-between border-b border-[#EADFCB] pb-2">
-                      <span className="text-xs uppercase tracking-wider text-[#8A5508] font-semibold font-label">
-                        Craft Time
-                      </span>
-                      <span className="text-sm font-medium text-[#2A1B17]">{product.craftTime}</span>
-                    </div>
                     <div className="flex justify-between border-b border-[#EADFCB] pb-2">
                       <span className="text-xs uppercase tracking-wider text-[#8A5508] font-semibold font-label">
                         Artisan Cluster
@@ -560,7 +606,7 @@ export default function ProductDetailPage() {
                   <div className="bg-[#FFFFFF] p-6 border border-[#EADFCB] rounded max-w-xl mx-auto space-y-2">
                     <div className="text-xs text-[#8A5508] tracking-widest">★★★★★</div>
                     <p className="italic text-[#2A1B17]">
-                      “Exceptional craftsmanship. The antique gold patination and stone settings are authentic to royal temple treasury artifacts.”
+                      “Beautiful finish and the stones sparkle just like the photos.”
                     </p>
                     <div className="text-xs text-[#6B5E55] font-semibold uppercase tracking-wider font-label">
                       Verified Patron Purchase — Chennai Atelier
@@ -574,7 +620,7 @@ export default function ProductDetailPage() {
                 <div className="space-y-4">
                   <h3 className="font-serif text-2xl text-[#2A1B17]">Transit & Guarantee</h3>
                   <p className="text-[#6B5E55] font-medium">
-                    All orders are dispatched via tamper-evident insured express courier across India. Delivery arrives in 3–5 business days in a custom velvet-lined presentation casket with BIS hallmarking certificate.
+                    Orders are packed carefully and shipped by courier across India, usually arriving in 3–7 business days in an Adi Parva gift box. Unused pieces in their original packaging can be returned within 7 days of delivery.
                   </p>
                 </div>
               )}

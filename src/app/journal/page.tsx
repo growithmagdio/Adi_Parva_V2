@@ -41,7 +41,7 @@ export default function JournalIndexPage() {
             Editorial <em className="italic font-normal text-[#8A5508]">Journal</em>
           </h1>
           <p className="font-jost text-[16px] text-[#6B5E55] max-w-2xl leading-relaxed">
-            Dispatches on South Indian temple gold, Kundan stone setting, royal Polki diamonds, and heritage craft preservation.
+            Dispatches on South Indian temple gold, Kundan stone setting, Polki styles, and heritage craft preservation.
           </p>
         </div>
 

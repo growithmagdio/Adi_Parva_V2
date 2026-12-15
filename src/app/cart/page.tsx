@@ -281,7 +281,7 @@ export default function CartPage() {
         <div className="border-t border-[#C8923A]/30 pt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-xs text-[#2A1B17]">
           <div className="flex items-center justify-center gap-3 p-3 bg-white rounded-[4px] border border-[#C8923A]/30 shadow-xs">
             <ShieldCheck className="w-5 h-5 text-[#8A5508]" />
-            <span className="font-medium">BIS Hallmarked Gold Guarantee</span>
+            <span className="font-medium">Premium Gold-Plated Finish</span>
           </div>
           <div className="flex items-center justify-center gap-3 p-3 bg-white rounded-[4px] border border-[#C8923A]/30 shadow-xs">
             <Truck className="w-5 h-5 text-[#8A5508]" />

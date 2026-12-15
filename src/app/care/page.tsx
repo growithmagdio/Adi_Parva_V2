@@ -7,15 +7,15 @@ import { Footer } from '@/components/storefront/footer';
 import { SectionHeading } from '@/components/storefront/section-heading';
 
 export const metadata: Metadata = {
-  title: 'Care, Shipping, Returns & Certification',
-  description: 'How to care for your ADI PARVA jewellery, plus our shipping, returns and certification policies.',
+  title: 'Care, Shipping, Returns & Quality',
+  description: 'How to care for your ADI PARVA jewellery, plus our shipping, returns and quality promise.',
 };
 
 const sections = [
   { id: 'care', label: 'Jewellery Care' },
   { id: 'shipping', label: 'Shipping' },
   { id: 'returns', label: 'Returns' },
-  { id: 'certification', label: 'Certification' },
+  { id: 'certification', label: 'Our Quality' },
 ];
 
 type Card = { Icon: typeof ShieldCheck; title: string; body: string };
@@ -66,10 +66,10 @@ export default function CarePage() {
             <SectionHeading id="care-title" align="left" label="Jewellery care" title="Caring for Your Pieces" />
             <CardGrid
               cards={[
-                { Icon: ShieldCheck, title: '22K temple gold', body: 'Wipe gently with a soft, lint-free cloth. Keep away from perfume, hairspray and chemicals, which can dull the antique finish.' },
-                { Icon: Sparkles, title: 'Kundan & Polki', body: 'Keep stone settings dry and away from humidity. Do not soak them or use ultrasonic cleaners.' },
+                { Icon: ShieldCheck, title: 'Gold-plated finish', body: 'Wipe gently with a soft, dry cloth after wearing. Keep away from water, perfume, hairspray and sweat, which can dull the plating over time.' },
+                { Icon: Sparkles, title: 'Kundan, AD & kemp stones', body: 'Keep stone settings dry and away from humidity. Do not soak them or use ultrasonic cleaners.' },
                 { Icon: RefreshCw, title: 'Storage', body: 'Store each piece on its own in the box provided so stones and surfaces do not scratch each other.' },
-                { Icon: Award, title: 'Polish & inspection', body: 'Contact us for inspection, re-stringing or refinishing of your piece.' },
+                { Icon: Award, title: 'Wear it last', body: 'Put your jewellery on after make-up and perfume, and take it off before bathing, swimming or exercise.' },
               ]}
             />
           </section>
@@ -79,7 +79,7 @@ export default function CarePage() {
             <CardGrid
               cards={[
                 { Icon: Truck, title: 'Free shipping above INR 1,999', body: 'Orders above INR 1,999 ship free anywhere in India. Shipping charges for smaller orders are shown at checkout.' },
-                { Icon: PackageCheck, title: 'Insured, tamper-evident packing', body: 'Every order is insured and packed in tamper-evident packaging. You will receive tracking details once it ships.' },
+                { Icon: PackageCheck, title: 'Safe, gift-ready packing', body: 'Every order is packed carefully in an Adi Parva box. You will receive tracking details once it ships.' },
                 { Icon: ShieldCheck, title: 'Cash on delivery', body: 'Cash on delivery is available. Any limits on COD for your order are shown at checkout.' },
               ]}
             />
@@ -90,17 +90,17 @@ export default function CarePage() {
             <CardGrid
               cards={[
                 { Icon: Undo2, title: '7-day inspection', body: 'Inspect your piece at home. If something is not right, contact us within 7 days of delivery to start a return or exchange.' },
-                { Icon: PackageCheck, title: 'Condition', body: 'Pieces must be unworn, with tags, certificate and original packaging included.' },
+                { Icon: PackageCheck, title: 'Condition', body: 'Pieces must be unworn, with tags and original packaging included.' },
               ]}
             />
           </section>
 
           <section id="certification" aria-labelledby="cert-title" className="scroll-mt-28">
-            <SectionHeading id="cert-title" align="left" label="Certification" title="Certification & Authenticity" />
+            <SectionHeading id="cert-title" align="left" label="Our quality" title="What You Are Buying" />
             <CardGrid
               cards={[
-                { Icon: BadgeCheck, title: 'BIS hallmarked gold', body: 'Our 22K gold pieces carry the BIS hallmark, your assurance of purity.' },
-                { Icon: Award, title: 'Certificate of authenticity', body: 'Every piece comes with a certificate describing its metal, stones and craftsmanship.' },
+                { Icon: BadgeCheck, title: 'Gold-plated covering jewellery', body: 'Adi Parva pieces are gold-plated (covering) jewellery on a brass or alloy base, set with kemp, AD, kundan and faux-pearl stones. They are not solid gold.' },
+                { Icon: Award, title: 'Quality checked', body: 'Every piece is checked for finish, stone setting and clasps before it is packed and shipped to you.' },
               ]}
             />
           </section>

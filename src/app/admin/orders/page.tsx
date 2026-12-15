@@ -1,104 +1,143 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
-import { BicameralHeading, MicroLabel, Price, StatusPill, Input } from '@/components/primitives';
-import { getOrders } from '@/lib/data/queries';
-import { Order } from '@/lib/data/types';
-import { ShoppingBag, ArrowRight } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
+import { backend } from '@/lib/admin/backend';
+import type { Order, OrderStatus } from '@/lib/data/types';
+import { useAdmin } from '@/components/admin/admin-provider';
+import { useAdminData } from '@/components/admin/use-admin-data';
+import { Card, EmptyState, PageHeader, Spinner, StatusBadge, inputCls, cx } from '@/components/admin/ui';
+import { Thumb } from '@/components/admin/thumb';
+import { formatINR } from '@/lib/admin/catalog';
 
-export default function AdminOrdersPage() {
-  const [orders, setOrders] = React.useState<Order[]>([]);
-  const [statusFilter, setStatusFilter] = React.useState<string>('all');
-  const [search, setSearch] = React.useState('');
-  const [loading, setLoading] = React.useState(true);
+const STATUSES: Array<{ value: OrderStatus; label: string; tone: 'ok' | 'warn' | 'risk' | 'info' | 'muted' }> = [
+  { value: 'pending', label: 'New', tone: 'warn' },
+  { value: 'confirmed', label: 'Confirmed', tone: 'warn' },
+  { value: 'shipped', label: 'Shipped', tone: 'info' },
+  { value: 'delivered', label: 'Delivered', tone: 'ok' },
+  { value: 'cancelled', label: 'Cancelled', tone: 'risk' },
+  { value: 'returned', label: 'Returned', tone: 'risk' },
+];
+const meta = (s: OrderStatus) => STATUSES.find((x) => x.value === s) || STATUSES[0];
 
-  React.useEffect(() => {
-    async function loadData() {
-      setLoading(true);
-      const data = await getOrders();
-      setOrders(data);
-      setLoading(false);
+export default function OrdersPage() {
+  const { notify } = useAdmin();
+  const { data: orders, setData, loading, error } = useAdminData(() => backend.listOrders(), [] as Order[]);
+  const [open, setOpen] = React.useState<string | null>(null);
+  const [status, setStatus] = React.useState('all');
+  const [q, setQ] = React.useState('');
+
+  const list = orders.filter((o) => {
+    if (status !== 'all' && o.status !== status) return false;
+    if (q) {
+      const n = q.toLowerCase();
+      return o.id.toLowerCase().includes(n) || o.customerName.toLowerCase().includes(n) || (o.customerPhone || '').includes(n);
     }
-    loadData();
-  }, []);
-
-  const filteredOrders = orders.filter((ord) => {
-    const matchesSearch = ord.id.toLowerCase().includes(search.toLowerCase()) || ord.customerName.toLowerCase().includes(search.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || ord.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    return true;
   });
 
+  const setOrderStatus = async (o: Order, s: OrderStatus) => {
+    try {
+      const updated = await backend.updateOrderStatus(o.id, s, `Marked ${meta(s).label.toLowerCase()} by admin`);
+      setData((l) => l.map((x) => (x.id === o.id ? updated : x)));
+      notify(`Order ${o.id} marked ${meta(s).label.toLowerCase()}.`);
+    } catch (e) {
+      notify(e instanceof Error ? e.message : 'Could not update the order.', 'error');
+    }
+  };
+
   return (
-    <div className="space-y-8 select-none">
-      <div className="border-b border-[var(--color-cream-200)] pb-6">
-        <MicroLabel className="text-[var(--color-gold-600)] mb-1">RESERVATION REGISTER</MicroLabel>
-        <BicameralHeading italicPart="Order" romanPart="Register" size="xl" />
-      </div>
-
-      <div className="flex flex-col sm:flex-row gap-4 justify-between bg-[var(--color-surface)] border border-[var(--color-cream-200)] p-4 rounded-[var(--radius-card)]">
-        <div className="w-full sm:w-80">
-          <Input placeholder="Search order ID or patron name..." value={search} onChange={(e) => setSearch(e.target.value)} className="py-1.5 text-xs" />
-        </div>
-
-        <div className="flex items-center gap-3 text-xs font-sans">
-          <span className="text-[var(--color-text-500)]">Status Filter:</span>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[var(--color-cream-100)] border border-[var(--color-cream-300)] rounded px-3 py-1.5 text-xs text-[var(--color-text-900)] outline-none"
-          >
-            <option value="all">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="shipped">Shipped</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
+    <>
+      <PageHeader title="Orders" subtitle="Orders placed on the website. Online payments are added when the payment gateway is connected." />
+      <Card>
+        <div className="flex flex-col md:flex-row gap-3 p-4 border-b border-[#EADFCB]">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8B7D74]" />
+            <input className={inputCls + ' pl-10'} placeholder="Search order number, name or phone" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search orders" />
+          </div>
+          <select className={inputCls + ' md:w-52'} value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Order status">
+            <option value="all">All orders</option>
+            {STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
           </select>
         </div>
-      </div>
-
-      <div className="bg-[var(--color-surface)] border border-[var(--color-cream-200)] rounded-[var(--radius-card)] overflow-hidden shadow-xs">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-[var(--color-cream-200)] bg-[var(--color-cream-50)]">
-              <th className="py-3 px-4"><MicroLabel>ORDER ID</MicroLabel></th>
-              <th className="py-3 px-4"><MicroLabel>PATRON</MicroLabel></th>
-              <th className="py-3 px-4"><MicroLabel>STATUS</MicroLabel></th>
-              <th className="py-3 px-4"><MicroLabel>DATE</MicroLabel></th>
-              <th className="py-3 px-4 text-right"><MicroLabel>TOTAL</MicroLabel></th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--color-cream-200)] text-xs font-sans">
-            {filteredOrders.map((ord) => {
-              const statusVariant =
-                ord.status === 'delivered' ? 'ok' : ord.status === 'shipped' ? 'info' : ord.status === 'confirmed' || ord.status === 'pending' ? 'warn' : 'risk';
-
+        {loading ? (
+          <div className="py-16 grid place-items-center">
+            <Spinner className="w-7 h-7" />
+          </div>
+        ) : error ? (
+          <EmptyState title="Orders could not load" body={error} />
+        ) : list.length === 0 ? (
+          <EmptyState title="No orders yet" body="When customers place orders on the website they appear here." />
+        ) : (
+          <ul className="divide-y divide-[#F1E8DA]">
+            {list.map((o) => {
+              const m = meta(o.status);
+              const isOpen = open === o.id;
               return (
-                <tr
-                  key={ord.id}
-                  className="h-16 hover:bg-[var(--color-cream-50)] transition-colors cursor-pointer group"
-                  onClick={() => (window.location.href = `/admin/orders/${ord.id}`)}
-                >
-                  <td className="py-3 px-4 font-semibold text-[var(--color-text-900)] group-hover:text-[var(--color-gold-600)] transition-colors">
-                    #{ord.id}
-                  </td>
-                  <td className="py-3 px-4 text-[var(--color-text-900)] font-medium">{ord.customerName}</td>
-                  <td className="py-3 px-4">
-                    <StatusPill variant={statusVariant} dot>
-                      {ord.status}
-                    </StatusPill>
-                  </td>
-                  <td className="py-3 px-4 text-[var(--color-text-500)]">{ord.placedAt}</td>
-                  <td className="py-3 px-4 text-right font-semibold">
-                    <Price amount={ord.total} size="sm" />
-                  </td>
-                </tr>
+                <li key={o.id}>
+                  <button onClick={() => setOpen(isOpen ? null : o.id)} className="w-full flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 text-left hover:bg-[#FBF6EE] cursor-pointer" aria-expanded={isOpen}>
+                    <span className="font-semibold text-[14px] w-28">#{o.id}</span>
+                    <span className="flex-1 min-w-[140px] text-[14px]">
+                      {o.customerName}
+                      <span className="block text-[12px] text-[#8B7D74]">{new Date(o.placedAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })} · {o.paymentMethod}</span>
+                    </span>
+                    <StatusBadge tone={m.tone}>{m.label}</StatusBadge>
+                    <span className="w-24 text-right font-medium tabular-nums">{formatINR(o.total)}</span>
+                    <ChevronDown className={cx('w-4 h-4 text-[#8B7D74] transition-transform', isOpen && 'rotate-180')} />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 grid md:grid-cols-[1fr_260px] gap-5 bg-[#FBF6EE]/60">
+                      <div className="space-y-2.5 pt-3">
+                        {o.items.map((it, i) => (
+                          <div key={i} className="flex items-center gap-3">
+                            <Thumb src={it.image} alt={it.name} size={44} />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-[13.5px] font-medium truncate">{it.name}</p>
+                              <p className="text-[12px] text-[#8B7D74] truncate">{it.variantLabel}</p>
+                            </div>
+                            <span className="text-[13px] tabular-nums">
+                              {it.qty} × {formatINR(it.unitPrice)}
+                            </span>
+                          </div>
+                        ))}
+                        <div className="pt-2 text-[13px] text-[#6B5E55]">
+                          <p className="font-semibold text-[#2A1B17]">Ship to</p>
+                          <p>
+                            {o.shippingAddress.line1}
+                            {o.shippingAddress.line2 ? `, ${o.shippingAddress.line2}` : ''}, {o.shippingAddress.city}, {o.shippingAddress.state} {o.shippingAddress.pincode}
+                          </p>
+                          <p>
+                            {o.shippingAddress.phone || o.customerPhone} · {o.customerEmail}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="pt-3 space-y-2">
+                        <label htmlFor={`st-${o.id}`} className="block text-[13px] font-semibold">
+                          Order status
+                        </label>
+                        <select id={`st-${o.id}`} className={inputCls} value={o.status} onChange={(e) => setOrderStatus(o, e.target.value as OrderStatus)}>
+                          {STATUSES.map((s) => (
+                            <option key={s.value} value={s.value}>
+                              {s.label}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="text-[12px] text-[#8B7D74]">
+                          Payment: {o.paymentStatus === 'paid' ? 'Paid' : o.paymentMethod === 'Cash on delivery' ? 'Cash on delivery' : 'Pending'}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </li>
               );
             })}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </ul>
+        )}
+      </Card>
+    </>
   );
 }

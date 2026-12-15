@@ -18,7 +18,7 @@ export const seedHeroSlides: HeroSlide[] = [
     eyebrow: 'SACRED ARCHITECTURAL REPOUSSÉ',
     headingItalic: 'Temple',
     headingRoman: 'Heirlooms',
-    body: 'Hand-raised 22K gold nakashi relief panels depicting Lakshmi and sacred motifs from ancient Chola shrines.',
+    body: 'Gold-plated nakashi relief panels depicting Lakshmi and sacred motifs from ancient Chola shrines.',
     ctaLabel: 'Explore Temple Jewellery',
     ctaHref: '/collections/temple-jewellery',
     image: '/images/hero/hero-kasu-haaram.jpg',

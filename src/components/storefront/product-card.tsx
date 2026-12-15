@@ -25,18 +25,9 @@ export interface ProductCardProps {
 
 function goldDetails(product: Product) {
   const spec = (re: RegExp) => product.specs?.find((sp) => re.test(sp.label))?.value;
-  if (product.materialFinish) {
-    const weightRaw = product.weightGrams ? `${product.weightGrams} g` : spec(/weight/i);
-    const weight = weightRaw ? weightRaw.replace(/\s*grams?/i, ' g') : '';
-    return [product.materialFinish, weight].filter(Boolean);
-  }
-  const metal = spec(/metal|purity/i) || product.baseMetal || '';
-  if (product.collection === 'brooches') return [metal].filter(Boolean);
-  const purity = /22\s?K/i.test(metal) ? '22K' : /18\s?K/i.test(metal) ? '18K' : '';
-  const weightRaw = product.weightGrams ? `${product.weightGrams} g` : spec(/weight/i);
-  const weight = weightRaw ? weightRaw.replace(/\s*grams?/i, ' g') : '';
-  const making = spec(/making/i) || (product.craftTime ? `${product.craftTime} making` : '');
-  return [purity, weight, making].filter(Boolean);
+  const finish = product.materialFinish || spec(/material|finish|metal/i) || product.variants?.[0]?.metal || '';
+  const colours = product.colours?.length ? `${product.colours.length} colour${product.colours.length > 1 ? 's' : ''}` : '';
+  return [finish, colours].filter(Boolean);
 }
 
 export function ProductCard({ product, mode = 'catalog', priority = false }: ProductCardProps) {
@@ -81,7 +72,7 @@ export function ProductCard({ product, mode = 'catalog', priority = false }: Pro
 
     const variant = product.variants[0] || {
       id: 'default-variant',
-      label: '22K Gold Standard',
+      label: 'Standard',
     };
 
     addItem({
@@ -126,7 +117,7 @@ export function ProductCard({ product, mode = 'catalog', priority = false }: Pro
 
     const variant = product.variants[0] || {
       id: 'default-variant',
-      label: '22K Gold Standard',
+      label: 'Standard',
     };
 
     addItem({

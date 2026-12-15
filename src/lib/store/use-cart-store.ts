@@ -36,7 +36,7 @@ export const useCartStore = create<CartStoreState>()(
           image: '/images/products/maharani-temple-necklace-1.jpg',
           price: 45000,
           qty: 1,
-          variantLabel: '22K Antique Gold, 16 inch',
+          variantLabel: 'Antique Gold Finish, 16 inch',
         },
       ],
       isCartOpen: false,

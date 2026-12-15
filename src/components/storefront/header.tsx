@@ -44,7 +44,7 @@ const navIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   '/contact': Phone,
 };
 
-const announcements = ['Free shipping above INR 1,999', 'Handmade heritage jewellery', 'BIS hallmarked', 'COD available'];
+const announcements = ['Free shipping above INR 1,999', 'Handmade heritage jewellery', 'Premium gold-plated finish', 'COD available'];
 
 function Diamond({ className = '' }: { className?: string }) {
   return (

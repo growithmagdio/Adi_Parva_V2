@@ -165,7 +165,7 @@ export async function calculateCheckoutSummary(
         name: prod.name,
         code: productCode,
         image: prod.images[0] || '/images/products/maharani-temple-necklace-1.jpg',
-        variantLabel: variant.label || 'Standard 22K',
+        variantLabel: variant.label || 'Standard',
         unitPrice,
         compareAtPrice: comparePrice,
         qty,
@@ -429,7 +429,7 @@ export async function createServerOrder(input: CreateServerOrderInput) {
         name: prod.name,
         code: productCode,
         image: prod.images[0] || '/images/products/maharani-temple-necklace-1.jpg',
-        variantLabel: variant.label || 'Standard 22K',
+        variantLabel: variant.label || 'Standard',
         unitPrice: prod.price,
         qty: item.qty,
       });

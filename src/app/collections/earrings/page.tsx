@@ -27,7 +27,7 @@ export default function EarringsCollectionPage() {
       headingLead="The"
       headingAccent="Earrings Collection"
       pageTitle="The Earrings Collection | ADI PARVA"
-      description="Discover exquisite handcrafted temple earrings, traditional jhumkas and timeless gold designs, celebrating the beauty of Indian craftsmanship."
+      description="Discover gold-plated temple earrings, traditional jhumkas and timeless designs, celebrating the beauty of Indian craftsmanship."
       allCategoryLabel="All Earrings"
       categoryOrder={EARRING_CATEGORY_ORDER}
       getProductCategory={getEarringCategory}

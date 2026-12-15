@@ -51,16 +51,16 @@ const jost = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://adiparva-jewel.vercel.app'),
+  metadataBase: new URL('https://adi-parva-v2.vercel.app'),
   title: {
     default: 'ADI PARVA | The Temple of Tradition',
     template: '%s | ADI PARVA',
   },
   description:
-    'Handcrafted South Indian temple, Kundan, Polki and bridal heirloom jewellery. Free shipping above INR 1,999 and cash on delivery available.',
+    'Gold-plated South Indian temple, Kundan, Polki-style and bridal covering jewellery. Free shipping above INR 1,999 and cash on delivery available.',
   openGraph: {
     title: 'ADI PARVA | The Temple of Tradition',
-    description: 'Handcrafted South Indian temple, Kundan, Polki and bridal heirloom jewellery.',
+    description: 'Gold-plated South Indian temple, Kundan, Polki-style and bridal covering jewellery.',
     images: ['/images/hero/hero-temple-necklace.jpg'],
     type: 'website',
   },

@@ -3,9 +3,9 @@ import { SiteContent } from '../types';
 export const seedSiteContent: SiteContent = {
   announcementBar: {
     enabled: true,
-    message: 'COMPLIMENTARY ARMORED TRANSIT & BIS HALLMARK CERTIFICATION ON ALL RESERVATIONS',
+    message: 'FREE SHIPPING ABOVE INR 1,999 · CASH ON DELIVERY AVAILABLE',
     linkHref: '/care',
-    linkLabel: 'Read certification guidelines',
+    linkLabel: 'Read shipping details',
   },
   houseStory: {
     heading: 'Custodians of Imperial Tradition',
@@ -13,18 +13,18 @@ export const seedSiteContent: SiteContent = {
     paragraphs: [
       'Adi Parva—named for the first book of the Mahabharata, "the book of beginnings"—was founded on a singular custodial promise: to keep and preserve Indian heritage jewellery in its purest form.',
       'We do not view our creations as commercial products to be sold. We treat every piece as a sacred heirloom to be kept in trust, crafted by hereditary artisan clusters using techniques unchanged since the Chola and Maratha dynasties.',
-      'From hand-hammered temple nakashi repoussé in Tamil Nadu to pure gold foil burnished Kundan in Jaipur, our collection reflects the living soul of Indian craftsmanship.',
+      'From hand-hammered temple nakashi repoussé in Tamil Nadu to Kundan stone setting from Jaipur, our collection reflects the living soul of Indian craftsmanship.',
     ],
   },
   craftOverview: {
     heading: 'The Six Stages of Royal Craftsmanship',
     steps: [
-      { number: 1, title: 'Wax Model & Alloy Casting', description: 'Forming traditional 22K antique gold alloy ratios in charcoal furnaces.' },
+      { number: 1, title: 'Wax Model & Alloy Casting', description: 'Shaping the design in wax and casting it in brass alloy.' },
       { number: 2, title: 'Nakashi Repoussé Work', description: 'Hand-hammering relief deity panels into pine pitch resin beds.' },
       { number: 3, title: 'Kundan Foil Setting', description: 'Burnishing hyper-pure 24K gold foil around natural uncut gemstones.' },
       { number: 4, title: 'Vitreous Meenakari Enamelling', description: 'Firing mineral oxide glazes in high-temperature kilns.' },
       { number: 5, title: 'Hand Patination & Polish', description: 'Terra-cotta paste hand-buffing to produce heirloom reddish luster.' },
-      { number: 6, title: 'BIS Certification & Vaulting', description: 'Assay hallmarking, photo documentation, and silk repository packing.' },
+      { number: 6, title: 'Plating & Quality Check', description: 'Gold plating, polishing, a final quality check and gift-box packing.' },
     ],
   },
   careGuide: {

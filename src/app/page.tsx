@@ -79,7 +79,7 @@ const slides: {
     img: '/images/redesign/slide-kundan.jpg',
     eyebrow: 'Jaipur‑born craft',
     title: 'Kundan Classics',
-    copy: 'Uncut stones set in pure gold foil, finished by hand.',
+    copy: 'Kundan-style stones set in gold-plated mounts, finished by hand.',
     href: '/collections',
     cta: 'Discover',
     pos: 'object-right',
@@ -135,9 +135,9 @@ const worlds = [
 const craftPanels = [
   { title: 'Nakashi', sub: 'Hand‑chased relief', img: '/images/redesign/panel-nakashi.jpg', step: '01' },
   { title: 'Kemp', sub: 'Ruby‑red stones set by hand', img: '/images/hero/hero-temple-necklace.jpg', step: '02' },
-  { title: 'Kundan', sub: 'Pure gold foil setting', img: '/images/hero/hero-kundan-set.jpg', step: '03' },
+  { title: 'Kundan', sub: 'Stone setting', img: '/images/hero/hero-kundan-set.jpg', step: '03' },
   { title: 'Kasu', sub: 'Coins of Lakshmi', img: '/images/redesign/panel-kasu.jpg', step: '04' },
-  { title: 'Hallmark', sub: 'BIS certified', img: '/images/redesign/panel-hallmark.jpg', step: '05' },
+  { title: 'Quality Check', sub: 'Every piece inspected', img: '/images/redesign/panel-hallmark.jpg', step: '05' },
 ];
 
 const tabs = [
@@ -149,7 +149,7 @@ const tabs = [
 
 const assurance = [
   { icon: Sparkles, title: 'Thoughtfully Crafted', desc: 'Hereditary artisans shape each piece by hand using traditional repoussé nakashi.' },
-  { icon: Award, title: 'Quality You Can Trust', desc: 'BIS hallmarked gold and certified gemstones, each with a certificate.' },
+  { icon: Award, title: 'Quality You Can Trust', desc: 'Premium gold-plated finish and carefully set stones, every piece checked before it ships.' },
   { icon: ShieldCheck, title: 'Secure Payments', desc: 'Encrypted checkout with UPI, cards, net banking and cash on delivery.' },
   { icon: Headphones, title: 'Dedicated Support', desc: 'A personal WhatsApp concierge and styling help for your special day.' },
   { icon: Truck, title: 'Reliable Shipping', desc: 'Insured, tamper‑evident delivery to your door across India.' },
@@ -385,7 +385,7 @@ export default function HomePage() {
   React.useEffect(() => {
     const store = getStoreData();
     const live = store.products.filter((p) => p.status === 'live');
-    if (live.length > 0) setProducts(live);
+    setProducts(live);
   }, []);
 
   const handleNewsletter = (e: React.FormEvent) => {

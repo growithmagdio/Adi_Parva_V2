@@ -20,7 +20,8 @@ export interface Category {
 export interface ProductVariant {
   id: string;
   label: string; // "Gold-tone, 18 inch"
-  metal: 'Gold-plated silver' | '22K gold' | 'Silver' | 'Antique gold finish' | '22kt gold plating over brass' | 'Gold-tone alloy' | 'Silver-tone alloy' | 'Rose-gold tone alloy' | 'Oxidised silver-tone alloy' | 'Antique gold-tone alloy';
+  /** Finish / plating, e.g. "Gold plated", "Antique gold finish". */
+  metal: string;
   sizeLabel?: string;
   priceDelta: Currency;
   stock: number;
@@ -51,7 +52,7 @@ export interface Product {
   specs: ProductSpec[]; // Weight, Plating, Base metal, Stones, Closure, Length, Care, Origin
   craftTime: string; // "6 weeks"
   artisanCluster: string; // "Madurai, Tamil Nadu"
-  certification: string[]; // ["BIS Hallmarked", "Certificate of authenticity"]
+  certification: string[]; // e.g. ["Quality checked"]
   careNotes: string[];
   status: 'live' | 'draft' | 'archived';
   totalStock: number;
@@ -64,11 +65,13 @@ export interface Product {
   weightGrams?: number;
   plating?: string;
   baseMetal?: string;
-  materialFinish?: '22K Antique Gold' | 'Gold-plated Silver' | 'Antique Gold Finish';
+  materialFinish?: string;
   necklaceCategory?: 'Temple Jewellery' | 'Kundan' | 'Polki' | 'Jadau' | 'Meenakari' | 'Antique Gold' | 'Bridal Necklaces';
   earringCategory?: 'Temple Jewellery' | 'Kundan' | 'Polki' | 'Jadau' | 'Meenakari' | 'Antique Gold' | 'Bridal Earrings' | 'Pearl Earrings' | 'Ear Cuffs';
   bangleCategory?: 'Temple Jewellery' | 'Kundan' | 'Polki' | 'Jadau' | 'Meenakari' | 'Antique Gold' | 'Bridal Bangles' | 'Pearl Bangles' | 'Kadas';
   bridalAccessoryCategory?: 'Maang Tikka' | 'Nethi Chutti' | 'Matha Patti' | 'Passa' | 'Jhumar' | 'Nath' | 'Mookuthi' | 'Hair Accessories' | 'Armlets' | 'Waist Belts' | 'Bridal Sets';
+  /** Colours this design is available in (shown as "Colours available"). */
+  colours?: string[];
   broochCategory?: 'Floral' | 'Animal & Bird' | 'Vintage Cameo' | 'Statement';
   salesCount?: number;
   stones?: string[];

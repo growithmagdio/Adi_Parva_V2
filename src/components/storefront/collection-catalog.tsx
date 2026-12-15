@@ -22,8 +22,8 @@ const PRICE_RANGES = [
 
 const MATERIAL_FINISHES = [
   { label: 'All Finishes', val: 'all' },
-  { label: '22K Antique Gold', val: '22K Antique Gold' },
-  { label: 'Gold-plated Silver', val: 'Gold-plated Silver' },
+  { label: 'Gold Plated', val: 'Gold Plated' },
+  { label: 'Antique Gold Plated', val: 'Antique Gold Plated' },
   { label: 'Antique Gold Finish', val: 'Antique Gold Finish' },
 ] as const;
 
@@ -101,9 +101,7 @@ function CollectionCatalogInner({
     async function loadItems() {
       const prods = await getProducts({ status: 'live' });
       const matched = prods.filter((p) => p.collection === collectionSlug);
-      if (matched.length > 0) {
-        setAllItems(matched);
-      }
+      setAllItems(matched);
     }
     loadItems();
   }, [collectionSlug, pageTitle]);

@@ -1,69 +1,31 @@
 rules_version = '2';
+// Adi Parva — Firestore security rules (deploy with: firebase deploy --only firestore:rules)
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper functions for Granular Role-Based Access Control (RBAC)
-    function isAuthenticated() {
-      return request.auth != null;
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    function getUserRole() {
-      return request.auth.token.role;
+    // Admin accounts: created by hand in the Firebase console (doc id = the user's UID).
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
     }
 
-    function isChiefCuratorOrAdmin() {
-      return isAuthenticated() && (
-        request.auth.token.admin == true ||
-        getUserRole() == 'Chief Curator'
-      );
+    // Shop catalogue: everyone can read products shown on the website; only admins can change them.
+    match /products/{id} {
+      allow read: if resource.data.status == 'live' || isAdmin();
+      allow write: if isAdmin();
     }
 
-    function isCuratorOrRegistrar() {
-      return isAuthenticated() && (
-        isChiefCuratorOrAdmin() ||
-        getUserRole() in ['Curator', 'Registrar']
-      );
+    match /stockMovements/{id} {
+      allow read, write: if isAdmin();
     }
 
-    function isStaff() {
-      return isAuthenticated() && (
-        isCuratorOrRegistrar() ||
-        getUserRole() == 'Support'
-      );
-    }
-
-    // Categories Collection
-    match /categories/{categoryId} {
-      allow read: if resource == null || resource.data.isActive == true || isStaff();
-      allow create, update: if isCuratorOrRegistrar();
-      allow delete: if isChiefCuratorOrAdmin();
-    }
-
-    // Products Collection
-    match /products/{productId} {
-      allow read: if resource == null || resource.data.status == 'live' || isStaff();
-      allow create, update: if isCuratorOrRegistrar();
-      allow delete: if isChiefCuratorOrAdmin();
-    }
-
-    // Stock Movements Collection
-    match /stockMovements/{movementId} {
-      allow read: if isStaff();
-      allow create, update: if isCuratorOrRegistrar();
-      allow delete: if isChiefCuratorOrAdmin();
-    }
-
-    // Orders Collection: Clients CANNOT create or update orders directly
-    match /orders/{orderId} {
-      allow read: if isStaff() || (isAuthenticated() && resource.data.customerId == request.auth.uid);
-      allow create: if false; // Direct client creation forbidden (Server Action via Admin SDK required)
-      allow update: if isStaff(); // e.g. Support updating status only
-      allow delete: if isChiefCuratorOrAdmin();
-    }
-
-    // Default deny for all other collections
-    match /{document=**} {
-      allow read, write: if isStaff();
+    // Orders: written by the checkout / payment backend (to be added with the payment step).
+    match /orders/{id} {
+      allow read, update: if isAdmin();
+      allow create, delete: if false;
     }
   }
 }

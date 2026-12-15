@@ -9,10 +9,9 @@ interface InscriptionPlateProps {
 
 export function InscriptionPlate({ product }: InscriptionPlateProps) {
   const specs = [
-    { label: 'Weight', value: product.weightGrams ? `${product.weightGrams} grams` : '48.5 grams' },
-    { label: 'Plating', value: product.plating || '22kt Gold Plating' },
-    { label: 'Base Metal', value: product.baseMetal || 'Brass & Silver Alloy' },
-    { label: 'Stones', value: product.stones ? product.stones.join(', ') : 'Hand-set Kemp & River Pearls' },
+    { label: 'Plating', value: product.plating || 'Gold Plated' },
+    { label: 'Base Metal', value: product.baseMetal || 'Brass alloy' },
+    { label: 'Stones', value: product.stones ? product.stones.join(', ') : 'Kemp stones & faux pearls' },
     { label: 'Closure', value: product.closure || 'Adjustable Silk Dori / S-Hook' },
     { label: 'Length', value: product.lengthInches || '16 to 18 inches adjustable' },
     { label: 'Origin', value: product.artisanCluster || 'Madurai, Tamil Nadu' },
