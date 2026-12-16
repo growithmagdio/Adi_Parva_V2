@@ -1,6 +1,5 @@
 'use server';
 
-import { adminDb } from '@/lib/firebase/admin-config';
 import { getStoreData, saveStoreData } from '@/lib/data/store';
 import { getServerCatalog } from '@/lib/data/server-catalog';
 import { CHECKOUT_CONFIG } from '@/lib/config/checkout-config';
@@ -488,13 +487,7 @@ export async function createServerOrder(input: CreateServerOrderInput) {
     store.stockMovements.unshift(...stockMovements);
     saveStoreData(store);
 
-    try {
-      if (adminDb) {
-        await adminDb.collection('orders').doc(orderId).set(newOrder);
-      }
-    } catch (e) {
-      console.warn('Firestore transaction sync skipped:', e);
-    }
+    // Saving orders to Firestore moves to the payments stage (server function with Razorpay verification).
 
     return {
       success: true,

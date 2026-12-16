@@ -16,7 +16,7 @@ import {
 } from './types';
 import { getStoreData, saveStoreData, resetStore as resetLocalStore } from './store';
 import { ensureLiveCatalog } from './live-catalog';
-import { generateServerProductCode } from '@/app/actions/product-code';
+import { newProductCode as generateProductCode } from '@/lib/admin/catalog';
 
 // ---------------- RAW UNCACHED QUERIES ----------------
 
@@ -245,7 +245,7 @@ export async function saveProduct(product: Product): Promise<Product> {
   const store = getStoreData();
 
   if (!product.code) {
-    product.code = await generateServerProductCode();
+    product.code = generateProductCode();
   }
 
   const idx = store.products.findIndex((p) => p.id === product.id);
@@ -273,7 +273,7 @@ export async function saveProduct(product: Product): Promise<Product> {
 export async function createProduct(product: Omit<Product, 'id' | 'createdAt'>): Promise<Product> {
   const store = getStoreData();
 
-  const code = product.code || (await generateServerProductCode());
+  const code = product.code || (generateProductCode());
   const newId = `prod-${Date.now()}`;
   const now = new Date().toISOString();
 

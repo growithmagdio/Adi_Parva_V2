@@ -28,3 +28,7 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+// Lets `next dev` use Cloudflare bindings locally (no effect on Vercel builds).
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+initOpenNextCloudflareForDev();
