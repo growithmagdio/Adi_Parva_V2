@@ -4,9 +4,9 @@ import type { AdminBackend } from './types';
 import { localBackend } from './local';
 import { firebaseBackend } from './firebase';
 
-/** "firebase" once the Firebase project is connected; anything else = browser demo mode. */
+/** Firebase is live. Set NEXT_PUBLIC_DATA_BACKEND=local only to run the browser-only demo. */
 export const BACKEND_KIND: 'local' | 'firebase' =
-  process.env.NEXT_PUBLIC_DATA_BACKEND === 'firebase' ? 'firebase' : 'local';
+  process.env.NEXT_PUBLIC_DATA_BACKEND === 'local' ? 'local' : 'firebase';
 
 export const backend: AdminBackend = BACKEND_KIND === 'firebase' ? firebaseBackend : localBackend;
 

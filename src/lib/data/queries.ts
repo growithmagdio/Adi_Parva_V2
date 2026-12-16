@@ -15,6 +15,7 @@ import {
   StockMovement,
 } from './types';
 import { getStoreData, saveStoreData, resetStore as resetLocalStore } from './store';
+import { ensureLiveCatalog } from './live-catalog';
 import { generateServerProductCode } from '@/app/actions/product-code';
 
 // ---------------- RAW UNCACHED QUERIES ----------------
@@ -35,6 +36,7 @@ async function fetchProductsRaw(options?: {
   limit?: number;
   offset?: number;
 }): Promise<Product[]> {
+  await ensureLiveCatalog();
   const store = getStoreData();
   let list = [...store.products];
 
@@ -123,6 +125,7 @@ async function fetchProductsRaw(options?: {
 }
 
 async function fetchProductBySlugRaw(slug: string): Promise<Product | null> {
+  await ensureLiveCatalog();
   const store = getStoreData();
   const found = store.products.find((p) => p.slug === slug || p.id === slug);
   if (found) return found;
@@ -145,6 +148,7 @@ async function fetchProductBySlugRaw(slug: string): Promise<Product | null> {
 }
 
 async function fetchCategoriesRaw(): Promise<Category[]> {
+  await ensureLiveCatalog();
   const store = getStoreData();
   let list = [...store.categories];
 
@@ -231,6 +235,7 @@ export async function getCategories(options?: { activeOnly?: boolean }): Promise
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
+  await ensureLiveCatalog();
   const store = getStoreData();
   return store.products.find((p) => p.id === id) || null;
 }

@@ -1,5 +1,6 @@
 rules_version = '2';
-// Adi Parva — Firestore security rules (deploy with: firebase deploy --only firestore:rules)
+// Adi Parva — Firestore security rules.
+// Paste into Firebase console → Firestore Database → Rules → Publish (or: firebase deploy --only firestore:rules)
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {

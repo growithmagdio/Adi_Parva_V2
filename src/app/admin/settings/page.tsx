@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Download, Upload, Trash2, Database, KeyRound } from 'lucide-react';
 import { backend, BACKEND_KIND } from '@/lib/admin/backend';
-import { reloadStoreData, saveStoreDataStrict } from '@/lib/data/store';
+import { getInitialSeedData, reloadStoreData, saveStoreDataStrict } from '@/lib/data/store';
 import type { Product } from '@/lib/data/types';
 import { useAdmin } from '@/components/admin/admin-provider';
 import { Button, Card, Field, PageHeader, StatusBadge, inputCls } from '@/components/admin/ui';
@@ -66,6 +66,21 @@ export default function SettingsPage() {
     }
   };
 
+  const [importing, setImporting] = React.useState(false);
+  const importSamples = async () => {
+    setImporting(true);
+    try {
+      const samples = getInitialSeedData().products;
+      for (const p of samples) await backend.saveProduct(p);
+      setSampleCount(samples.length);
+      notify(`${samples.length} sample products copied into the database. You can now edit, hide or delete them.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Could not copy the sample products.', 'error');
+    } finally {
+      setImporting(false);
+    }
+  };
+
   const removeSamples = async () => {
     setAskRemove(false);
     try {
@@ -120,7 +135,9 @@ export default function SettingsPage() {
             {BACKEND_KIND === 'firebase' ? (
               <>
                 <StatusBadge tone="ok">Connected to Firebase</StatusBadge>
-                <p className="text-[13.5px] text-[#6B5E55]">Products, photos and stock are saved online and appear on the website for every customer.</p>
+                <p className="text-[13.5px] text-[#6B5E55]">
+                  Products and stock are saved in the Firebase database and photos on Cloudinary, so every change shows on the website for all customers.
+                </p>
               </>
             ) : (
               <>
@@ -154,9 +171,19 @@ export default function SettingsPage() {
                 }}
               />
             </div>
+            {BACKEND_KIND === 'firebase' && sampleCount === 0 && (
+              <div className="border-t border-[#EADFCB] pt-4 space-y-2">
+                <p className="text-[13.5px] text-[#6B5E55]">
+                  Until you add your first product, the website shows the built-in sample catalogue. To edit those samples here, copy them into the database first.
+                </p>
+                <Button variant="secondary" onClick={importSamples} disabled={importing}>
+                  <Upload className="w-4 h-4" /> {importing ? 'Copying…' : 'Copy sample products into the database'}
+                </Button>
+              </div>
+            )}
             <div className="border-t border-[#EADFCB] pt-4 space-y-2">
               <p className="text-[13.5px] text-[#6B5E55]">
-                The website was built with <strong>{sampleCount}</strong> sample products. Remove them once your own products are in, so the shop shows only real stock.
+                <strong>{sampleCount}</strong> sample products are in your list. Remove them once your own products are in, so the shop shows only real stock.
               </p>
               <Button variant="danger" onClick={() => setAskRemove(true)} disabled={sampleCount === 0}>
                 <Trash2 className="w-4 h-4" /> Remove sample products

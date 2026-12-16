@@ -11,32 +11,32 @@ Open **/admin** on the website and sign in.
 | Orders | Orders placed on the website, with status (New → Confirmed → Shipped → Delivered) |
 | Settings | Change password, download/import a product backup, remove the sample products |
 
-## Current mode: demo (browser only)
+## How data is stored (live)
 
-Until Firebase is connected, everything is saved in the browser used to sign in (localStorage).
-It is for trying the portal; customers on other devices will not see those changes.
-Photos are resized to WebP before saving, but the browser can only hold a few dozen.
-Use **Settings → Download backup** to keep anything entered in demo mode; it can be imported after Firebase is connected.
+- **Login:** Firebase Authentication (email + password). Only accounts listed in Firestore `admins/{uid}` can use the portal.
+- **Products, stock history, orders:** Firestore, project `adi-parva-official` (free Spark plan).
+- **Photos:** Cloudinary free plan, cloud `kiyfdqzx`, unsigned preset `adi_parva_products` (folder `adi-parva/products`, public IDs can't be chosen or overwritten).
+- **Website:** reads products with `status == "live"` from Firestore. Until the first product is added, it shows the built-in sample catalogue.
+  Settings → "Copy sample products into the database" makes the samples editable.
 
-Demo login: `admin@adiparva.in` with the starting password given at handover. Change it in Settings.
+The config is in `src/lib/firebase/config.ts` and `src/lib/cloudinary.ts` (env vars in `.env.example` override them).
+Set `NEXT_PUBLIC_DATA_BACKEND=local` to go back to the browser-only demo.
 
-## Connecting Firebase (next step)
+## Security rules
 
-1. Create a Firebase project and a Web app. Enable **Authentication → Email/Password**, **Firestore** and **Storage**.
-2. In Authentication → Users, add the client's admin email and password. Copy the user's **UID**.
-3. In Firestore, create the collection `admins` with a document whose ID is that UID and a field `name` (e.g. "Adi Parva Admin").
-4. Deploy the rules in this repo: `firebase deploy --only firestore:rules,storage`.
-5. Set the environment variables from `.env.example` on the host (Cloudflare Pages → Settings → Environment variables), with `NEXT_PUBLIC_DATA_BACKEND=firebase`, and redeploy.
-6. Sign in, use **Settings → Import backup** if there is demo data to bring across.
+`firestore.rules` must be published once: Firebase console → Firestore Database → Rules → paste → Publish.
+Without it, the default rules block everything (the shop falls back to samples and admin login is refused).
 
-The portal code already has the Firebase version: `src/lib/admin/backend/firebase.ts`. It uses only the Firebase client SDK, so it runs on Cloudflare Pages without a Node server.
+## Adding another admin
 
-Still to do in the same step: point the storefront's product reads (`src/lib/data/queries.ts`) at Firestore, and write orders from checkout.
+1. Firebase console → Authentication → Users → Add user.
+2. Firestore → `admins` → Add document, ID = the new user's UID, field `name` (string).
 
 ## Payments (after Firebase)
 
 Razorpay (or another gateway) needs a small server function to create the payment order and verify the signature, so prices cannot be changed in the browser.
 On Cloudflare this is a Pages Function / Worker. It writes the paid order into Firestore `orders`, and the admin Orders page picks it up.
+Checkout already prices items from the live Firestore catalogue; saving the order itself moves to that server function in the payments stage.
 
 ## Files
 
@@ -44,4 +44,4 @@ On Cloudflare this is a Pages Function / Worker. It writes the paid order into F
 - `src/components/admin/*`: portal UI (product editor, photo manager, shell)
 - `src/lib/admin/catalog.ts`: sections, styles, finishes and colours shown in the form
 - `src/lib/admin/backend/`: `local.ts` (demo), `firebase.ts` (live), `index.ts` (picks one from env)
-- `firestore.rules`, `storage.rules`: only accounts listed in `admins/` can change products, stock or orders
+- `firestore.rules`: only accounts listed in `admins/` can change products, stock or orders

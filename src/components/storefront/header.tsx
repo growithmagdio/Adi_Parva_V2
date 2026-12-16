@@ -8,6 +8,7 @@ import { Search, ShoppingBag, Menu, X, Heart, User, Sparkles, Gem, Crown, Home, 
 import { useCartStore } from '@/lib/store/use-cart-store';
 import { useWishlistStore } from '@/lib/store/use-wishlist-store';
 import { getInitialSeedData, getStoreData } from '@/lib/data/store';
+import { ensureLiveCatalog } from '@/lib/data/live-catalog';
 import { LogoLockup } from '@/components/brand/logo-lockup';
 
 const CartSheet = dynamic(() => import('./cart-sheet').then((m) => m.CartSheet), { ssr: false });
@@ -78,10 +79,10 @@ export function Header() {
 
   React.useEffect(() => {
     setMounted(true);
-    const live = getStoreData().products.filter((p) => p.status === 'live');
-    if (live.length > 0) {
+    ensureLiveCatalog().then(() => {
+      const live = getStoreData().products.filter((p) => p.status === 'live');
       setLiveProductIds(new Set(live.map((p) => p.id)));
-    }
+    });
   }, []);
 
   React.useEffect(() => {

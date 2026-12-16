@@ -25,7 +25,7 @@ import {
   seedStockMovements,
 } from './seed';
 
-const STORAGE_KEY = 'adi_parva_store_v9';
+const STORAGE_KEY = 'adi_parva_store_v10';
 
 export interface StoreData {
   categories: Category[];
@@ -114,4 +114,9 @@ export function saveStoreDataStrict(data: StoreData): void {
   if (typeof window === 'undefined') throw new Error('Saving is only possible in the browser.');
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   memoryCache = data;
+}
+
+/** Replace the in-memory product list (not saved to the browser) — used for products loaded from Firestore. */
+export function setRuntimeProducts(products: Product[]): void {
+  memoryCache = { ...getStoreData(), products };
 }

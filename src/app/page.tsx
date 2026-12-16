@@ -22,6 +22,7 @@ import { Footer } from '@/components/storefront/footer';
 import { ProductCard } from '@/components/storefront/product-card';
 import { TempleHero } from '@/components/storefront/temple-hero';
 import { getInitialSeedData, getStoreData } from '@/lib/data/store';
+import { ensureLiveCatalog } from '@/lib/data/live-catalog';
 import { getSiteConfig } from '@/lib/config/site-config';
 import { Product } from '@/lib/data/types';
 
@@ -383,9 +384,9 @@ export default function HomePage() {
   const [newsletterSubmitted, setNewsletterSubmitted] = React.useState(false);
 
   React.useEffect(() => {
-    const store = getStoreData();
-    const live = store.products.filter((p) => p.status === 'live');
-    setProducts(live);
+    ensureLiveCatalog().then(() => {
+      setProducts(getStoreData().products.filter((p) => p.status === 'live'));
+    });
   }, []);
 
   const handleNewsletter = (e: React.FormEvent) => {

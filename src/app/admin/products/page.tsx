@@ -123,7 +123,11 @@ function ProductsInner() {
           <EmptyState title="Products could not load" body={error} action={<Button variant="secondary" onClick={reload}>Try again</Button>} />
         ) : filtered.length === 0 ? (
           products.length === 0 ? (
-            <EmptyState title="No products yet" body="Add your first piece with photos, price and stock. It appears on the website as soon as you save it." action={<Button href="/admin/products/new">Add product</Button>} />
+            <EmptyState
+              title="No products yet"
+              body="The website is showing the built-in sample pieces for now. As soon as you add your first product, the shop shows only your products. To edit the samples instead, go to Settings → Copy sample products into the database."
+              action={<Button href="/admin/products/new">Add product</Button>}
+            />
           ) : (
             <EmptyState title="Nothing matches" body="Try a different search or section." />
           )

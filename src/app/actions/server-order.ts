@@ -2,6 +2,7 @@
 
 import { adminDb } from '@/lib/firebase/admin-config';
 import { getStoreData, saveStoreData } from '@/lib/data/store';
+import { getServerCatalog } from '@/lib/data/server-catalog';
 import { CHECKOUT_CONFIG } from '@/lib/config/checkout-config';
 import crypto from 'crypto';
 
@@ -79,13 +80,13 @@ export async function calculateCheckoutSummary(
       };
     }
 
-    const store = getStoreData();
+    const catalog = await getServerCatalog();
     let subtotal = 0;
     let totalSavings = 0;
     const verifiedItems: VerifiedCheckoutItem[] = [];
 
     for (const input of itemsInput) {
-      const prod = store.products.find((p) => p.id === input.productId);
+      const prod = catalog.find((p) => p.id === input.productId);
       if (!prod || prod.status !== 'live') {
         return {
           valid: false,

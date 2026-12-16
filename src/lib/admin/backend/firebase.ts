@@ -1,40 +1,24 @@
 'use client';
 
 /**
- * FIREBASE BACKEND — switched on by NEXT_PUBLIC_DATA_BACKEND=firebase plus the
- * NEXT_PUBLIC_FIREBASE_* keys (see docs/ADMIN_PORTAL.md). Uses only the client SDK,
+ * FIREBASE BACKEND — the default. Set NEXT_PUBLIC_DATA_BACKEND=local for the browser-only demo.
+ * Config lives in src/lib/firebase/config.ts. Uses only the client SDK,
  * so it works on Cloudflare Pages without a Node server.
  *
  * Collections:  products/{id}  stockMovements/{id}  orders/{id}  admins/{uid}
- * Storage:      products/{productId}/{timestamp}.webp
- * Security comes from firestore.rules / storage.rules: only uids listed in admins/ can write.
+ * Photos:       Cloudinary (free plan), folder adi-parva/products
+ * Security comes from firestore.rules: only uids listed in admins/ can write.
  */
 
-import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import type { Order, OrderStatus, Product, StockMovement } from '@/lib/data/types';
 import type { AdminBackend, AdminSession } from './types';
 import { applyStockChange, makeMovement } from './shared';
 import { compressImage } from './local';
-
-function firebaseApp(): FirebaseApp {
-  const config = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  };
-  if (!config.apiKey || !config.projectId) {
-    throw new Error('Firebase keys are missing. Add the NEXT_PUBLIC_FIREBASE_* environment variables.');
-  }
-  return getApps().length ? getApp() : initializeApp(config);
-}
+import { uploadToCloudinary } from '@/lib/cloudinary';
 
 const sdk = async () => {
-  const [auth, fs, st] = await Promise.all([import('firebase/auth'), import('firebase/firestore'), import('firebase/storage')]);
-  const app = firebaseApp();
-  return { auth, fs, st, a: auth.getAuth(app), db: fs.getFirestore(app), storage: st.getStorage(app) };
+  const [auth, fs, cfg] = await Promise.all([import('firebase/auth'), import('firebase/firestore'), import('@/lib/firebase/config')]);
+  return { auth, fs, a: cfg.auth, db: cfg.db };
 };
 
 /** Firestore rejects `undefined` values, so strip them before writing. */
@@ -61,8 +45,13 @@ export const firebaseBackend: AdminBackend = {
     } catch (err) {
       await auth.signOut(a).catch(() => {});
       const code = (err as { code?: string }).code || '';
-      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found') || code.includes('invalid-email')) {
         throw new Error('Email or password is incorrect.');
+      }
+      if (code.includes('too-many-requests')) throw new Error('Too many attempts. Please wait a few minutes and try again.');
+      if (code.includes('network-request-failed')) throw new Error('Cannot reach the login server. Check your internet connection and try again.');
+      if (code.includes('permission-denied')) {
+        throw new Error('Signed in, but admin access is blocked. Make sure the Firestore rules are published and this account is listed in "admins".');
       }
       throw err instanceof Error ? err : new Error('Sign-in failed.');
     }
@@ -127,11 +116,8 @@ export const firebaseBackend: AdminBackend = {
   },
 
   async uploadImage(file, productId) {
-    const { st, storage } = await sdk();
-    const small = await compressImage(file);
-    const r = st.ref(storage, `products/${productId}/${Date.now()}.webp`);
-    await st.uploadBytes(r, small, { contentType: 'image/webp', cacheControl: 'public,max-age=31536000,immutable' });
-    return st.getDownloadURL(r);
+    const small = await compressImage(file, 2000, 0.9);
+    return uploadToCloudinary(small, productId);
   },
 
   async adjustStock(productId, variantId, change, reason, note) {
